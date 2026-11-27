@@ -216,14 +216,14 @@ ol b{font-size:1.9em;margin:0;min-width:1.6em}
 
 @media (max-width:600px){.rv{filter:none!important}}
 
-/* extra screens: panopticon, broadcast, petals, question, QR */
+
 @media (min-width:900px){#load{font-size:6vh;gap:3.5vh}#load i{width:26vh;height:3px}#load small{font-size:2.4vh}}
 #fire{transition:opacity 1.4s}
 html.nofire #fire{opacity:0}
 #petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 .act{position:relative}
 .act .pin{background:#070706}
-/* panopticon */
+
 .eye{height:240vh}
 .eye .pin{cursor:crosshair}
 .eye .ring{position:absolute;left:50%;top:40%;width:min(150vw,96vh);height:min(150vw,96vh);transform:translate(-50%,-50%)}
@@ -234,7 +234,7 @@ html.nofire #fire{opacity:0}
 .act em.k{display:block;font:600 11px/1.7 Manrope,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#e0a86a}
 .act strong{display:block;font:italic 400 clamp(30px,9vw,44px)/1.18 'Playfair Display',Georgia,serif;color:#fff1dc;margin:12px 0}
 .eye .txt div{max-width:34em;margin:0 auto;font-size:.88em;line-height:1.5}
-/* broadcast */
+
 .tvfx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .tvfx i{position:absolute;left:0;right:0}
 .tvfx .lines{top:0;bottom:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.34) 0 1px,transparent 1px 4px);-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 60%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 60%,transparent)}
@@ -248,7 +248,7 @@ html.nofire #fire{opacity:0}
 @keyframes blink{50%{opacity:.2}}
 .tvfx .bug div{font-variant-numeric:tabular-nums;background:rgba(0,0,0,.45);border-radius:5px;padding:6px 10px}
 .tv .ttl{z-index:2}
-/* question to the room */
+
 .ask{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 26px calc(60px + env(safe-area-inset-bottom));background:radial-gradient(80% 45% at 50% 55%,rgba(224,96,28,.22),transparent)}
 .ask strong{max-width:18em;margin:18px auto 34px}
 .ask .btns{display:flex;gap:16px;justify-content:center}
@@ -257,7 +257,7 @@ html.nofire #fire{opacity:0}
 .ask button[aria-pressed=true]{background:#ffb461;color:#17110a}
 .ask output{display:block;min-height:3.4em;max-width:24em;margin:28px auto 0;font:italic 400 1.15em/1.45 'Playfair Display',Georgia,serif;color:#ffc27a;opacity:0;transition:opacity .6s}
 .ask output.on{opacity:1}
-/* reaping */
+
 .ask p.sub{max-width:26em;margin:-18px auto 30px;font-size:.9em;line-height:1.5;opacity:.75}
 .reap .slip{width:min(78vw,22em);margin:30px auto 0;padding:26px 20px;border-radius:6px;background:linear-gradient(#f6eddb,#e4d3b2);color:#2a1c12;box-shadow:0 18px 50px rgba(0,0,0,.6);transform-origin:top;transform:perspective(700px) rotateX(-92deg);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1.1),opacity .3s}
 .reap .slip.on{transform:none;opacity:1}
@@ -266,7 +266,7 @@ html.nofire #fire{opacity:0}
 .reap .slip span{display:block;margin-top:10px;font-size:.88em;line-height:1.5}
 .ask .btns button.wide{width:auto;padding:.85em 1.6em}
 .ask button:disabled{opacity:.4;cursor:default}
-/* shared reaping */
+
 .reap [hidden],#verdict[hidden]{display:none!important}
 .reap input{display:block;width:min(78vw,17em);margin:0 auto 18px;padding:.75em 1.2em;border-radius:99px;border:1px solid rgba(255,180,97,.55);background:rgba(0,0,0,.35);color:#fff1dc;font:500 max(16px,1em) Manrope,sans-serif;text-align:center;outline:0}
 .reap input:focus{border-color:#ffb461;box-shadow:0 0 0 3px rgba(255,180,97,.2)}
@@ -282,18 +282,18 @@ html.nofire #fire{opacity:0}
 @media (min-width:900px){.reap .names[data-size=l]{grid-template-columns:repeat(3,1fr)}}
 .reap .host:has(.names:not(:empty)) .join{display:none}
 @keyframes name{from{opacity:0;transform:scale(1.35)}to{opacity:1;transform:none}}
-#verdict{position:fixed;inset:0;z-index:98;display:flex;align-items:center;justify-content:center;padding:30px;text-align:center;background:#090807;color:#f0e8da}
-#verdict.me{background:radial-gradient(circle,#5a100a,#0b0706 75%)}
+#verdict{position:fixed;inset:0;z-index:98;display:flex;align-items:center;justify-content:center;padding:30px;text-align:center;background:#000;color:#f0e8da}
+#verdict.me{background:radial-gradient(circle,#2a0805,#000 65%)}
 #verdict b{display:block;text-wrap:balance;font:italic 400 clamp(40px,12vw,72px)/1.15 'Playfair Display',Georgia,serif;color:#fff1dc}
 #verdict span,#verdict em{display:block;max-width:24em;margin:18px auto 0;font:400 1.05em/1.5 Manrope,sans-serif}
 #verdict em{color:#ffc27a}
 #verdict button{margin-top:32px;font:600 1em Manrope,sans-serif;color:#f0e8da;background:transparent;border:1px solid rgba(255,180,97,.55);border-radius:99px;padding:.75em 2em;cursor:pointer}
 .reap .pairs{margin-bottom:14px;gap:10px;flex-wrap:wrap}
 .ask .pairs button.wide{font-size:.8em;padding:.55em 1.1em}
-#verdict small{display:block;margin-top:22px;font:italic 400 .95em/1.4 'Playfair Display',Georgia,serif;opacity:.65}
+
 .reap .group+.solo{margin-top:34px}
 .reap .group+.solo p.sub{margin-top:0}
-/* shared count */
+
 .tally{width:min(78vw,22em);margin:26px auto 0;font-variant-numeric:tabular-nums}
 .tally[hidden]{display:none}
 .tally p{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:6px 14px;margin:0 0 14px;text-align:left}
@@ -301,7 +301,7 @@ html.nofire #fire{opacity:0}
 .tally i{grid-column:1/-1;height:6px;border-radius:9px;background:linear-gradient(#ffb461,#ffb461) 0/calc(var(--w,0)*100%) 100% no-repeat rgba(240,232,218,.14);transition:background-size .8s}
 .ask button.zero{display:block;margin:8px auto 0;width:auto;font-size:.7em;padding:.5em 1.2em;opacity:.55}
 @media (min-width:900px){.tally{width:min(44vw,26em);font-size:1.15em}}
-/* three fingers */
+
 .salute{overflow:hidden}
 .salute>div{position:relative;z-index:1}
 .salute .hold{display:block;position:relative;width:max(168px,26vh);height:max(168px,26vh);margin:0 auto;padding:0;border:0;border-radius:50%;background:conic-gradient(#ffb461 calc(var(--p,0)*1turn),rgba(240,232,218,.14) 0);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -312,7 +312,7 @@ html.nofire #fire{opacity:0}
 .salute .crowd{position:absolute;inset:0;pointer-events:none}
 .salute .crowd i{position:absolute;width:7px;height:7px;border-radius:50%;background:#ffd9a0;box-shadow:0 0 14px 4px rgba(255,160,70,.55);opacity:0;transform:scale(.2);transition:opacity .8s,transform .8s}
 .salute.lit .crowd i{opacity:var(--o);transform:none}
-/* QR on the first screen, large screens only */
+
 .qr{display:none}
 @media (min-width:900px) and (min-height:500px){
 .qr{display:block;position:absolute;top:4vh;right:3vw;z-index:3;width:19vh;text-align:center;font:600 2.1vh/1.4 Manrope,sans-serif;color:#f0e8da;text-shadow:0 1px 8px #000}
@@ -323,6 +323,41 @@ html.nofire #fire{opacity:0}
 .eye .txt div{font-size:.95em}
 }
 @media (prefers-reduced-motion:reduce){.tvfx .roll,.tvfx .jolt,#petals{display:none}.tvfx .bug b::before{animation:none}.eye{height:auto}.eye .pin{position:relative;height:100vh}}
+
+.doom{display:block;margin:34px auto 0;text-align:center;text-transform:uppercase;font:700 1em/1.04 'Playfair Display',Georgia,serif;letter-spacing:.03em;filter:drop-shadow(0 0 8px rgba(255,70,20,.55)) drop-shadow(0 0 20px rgba(180,10,0,.4));animation:stamp .7s cubic-bezier(.2,.9,.25,1) both,smoulder 2.4s .7s ease-in-out infinite}
+.doom span{display:block;white-space:nowrap;color:#ff7a2a;background:linear-gradient(#fff2cf 8%,#ffa02e 45%,#e02a12 92%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:.03em 0}
+#verdict .doom{max-width:none;font-size:min(7.6vw,6vh,64px)}
+#verdict .doom span{margin:0;max-width:none;font:inherit;font-size:1em}
+#verdict .doom span+span{font-size:1.3em}
+@keyframes stamp{from{opacity:0;transform:scale(2.4)}60%{opacity:1;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes smoulder{50%{filter:drop-shadow(0 0 12px rgba(255,90,20,.75)) drop-shadow(0 0 30px rgba(210,20,0,.55))}}
+
+#spin{position:fixed;inset:0;z-index:99;display:flex;overflow:auto;padding:4vh 4vw;text-align:center;color:#f0e8da;background:#000}
+#spin .stage{position:relative;margin:auto;width:100%}
+#spin em.head{display:block;font:600 min(3.4vw,3.6vh) Manrope,sans-serif;font-size:max(13px,min(3.4vw,3.6vh));font-style:normal;letter-spacing:.34em;text-transform:uppercase;color:#e0a86a}
+#spin .role{display:block;margin-top:5vh;font:italic 400 max(20px,4.4vh) 'Playfair Display',Georgia,serif;opacity:.75}
+#spin .reel{display:flex;align-items:center;justify-content:center;height:30vh;border-block:1px solid rgba(255,180,97,.4);margin:2vh 0 3vh;font:italic 400 min(12vw,17vh)/1.15 'Playfair Display',Georgia,serif;color:#fff1dc;overflow:hidden;overflow-wrap:anywhere}
+#spin .reel.tick{animation:tick .12s ease-out}
+@keyframes tick{from{transform:translateY(-.35em);opacity:.25;filter:blur(3px)}to{transform:none;opacity:1;filter:none}}
+#spin.hit .reel{color:#ffc27a;text-shadow:0 0 26px rgba(255,106,31,.7);border-color:#ff6a1f;animation:slam .6s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes slam{from{transform:scale(1.5);background:rgba(255,120,40,.55)}to{transform:none;background:transparent}}
+#spin .bar{display:block;width:min(60vw,640px);height:4px;margin:0 auto;border-radius:4px;background:linear-gradient(90deg,#8d0f06,#ffb461);transform-origin:left;transform:scaleX(0)}
+#spin .got{display:flex;flex-wrap:wrap;justify-content:center;gap:1vh 3vw;min-height:7vh;margin-top:3vh;font:italic 400 max(18px,3.6vh) 'Playfair Display',Georgia,serif;color:#ffc27a}
+#spin.end .all{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6vw;margin-top:3vh}
+#spin .all b{font:italic 400 min(9vw,12vh)/1.25 'Playfair Display',Georgia,serif;color:#fff1dc;overflow-wrap:anywhere}
+#spin .all[data-size=m] b{font-size:min(7vw,7.5vh)}
+#spin .all[data-size=l] b{font-size:max(18px,min(3.4vw,4.4vh))}
+#spin .doom{margin-top:5vh;font-size:min(6.6vw,9vh)}
+#spin .doom span+span{font-size:1.32em}
+#spin button{margin-top:6vh;font:600 15px Manrope,sans-serif;color:#f0e8da;background:transparent;border:1px solid rgba(255,180,97,.45);border-radius:99px;padding:.7em 1.8em;cursor:pointer;opacity:.6}
+
+#spin button:focus{outline:none;opacity:.85}
+#verdict.wait{background:#000}
+#verdict.wait div>*{display:none}
+#verdict.wait div::before{content:'';display:block;width:110px;height:110px;margin:0 auto 34px;border-radius:50%;border:3px solid rgba(255,180,97,.16);border-top-color:#ffb461;box-shadow:0 0 40px rgba(220,50,10,.6);animation:turn .8s linear infinite}
+#verdict.wait div::after{content:'Идёт выбор…';font:italic 400 30px 'Playfair Display',Georgia,serif;color:#fff1dc}
+@keyframes turn{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){#spin .reel,#spin.hit .reel,.doom{animation:none}}
 </style>
 <div id="bar"></div><canvas id="fire"></canvas><canvas id="petals"></canvas>
 <main><div class="scene cover"><div class="pin"><div class="photo"><img fetchpriority="high" src="img/1446746fc7.webp" alt="" style="object-position:62% 15%"><i class="dim"></i><img fetchpriority="high" class="fg" src="img/0f56354140.webp" alt="" style="object-position:62% 15%"></div><div class="veil"></div><div class="ttl"><span>Философия в книгах и фильмах</span><h1><b>«Голодные</b><b><em>игры»</em></b></h1><small>Листай вниз</small></div><div class="qr"><svg  viewBox="0 0 33 33" preserveAspectRatio="none" version="1.1" xmlns="http://www.w3.org/2000/svg">
@@ -1229,7 +1264,7 @@ html.nofire #fire{opacity:0}
 </svg></div><p class="count"></p><div class="names"></div>
 <div class="btns pairs"><button type="button" class="wide" value="1">1 пара</button><button type="button" class="wide" value="2">2 пары</button><button type="button" class="wide" value="3">3 пары</button></div>
 <div class="btns"><button type="button" class="wide draw">Начать Жатву</button><button type="button" class="wide reset">Очистить список</button></div><output></output></div></div></div>
-<div id="verdict" role="dialog" aria-modal="true" hidden><div><b></b><span></span><em></em><small>Счастливых вам голодных игр</small><button type="button">Закрыть</button></div></div><section id="c1"><div class="scene hero"><div class="pin"><img fetchpriority="low" decoding="async" src="img/7ab70656ed.webp" alt="" style="--p:50% 62%;--m:50% 62%;--h:140vw"><div class="veil"></div><div class="ttl"><span>01 / 08</span><h2>Панем</h2><h3>философия тоталитаризма</h3></div></div></div><div class="flow "><p class="rv lead">Панем представляет собой общество с жёсткой иерархией, в котором власть сосредоточена в руках Капитолия. Государство контролирует экономику, информацию, передвижение людей и даже их право на жизнь.</p><p class="rv">Такое устройство можно рассмотреть через философию <b>Мишеля Фуко</b> и его работу «Надзирать и наказывать».</p><p class="rv">Фуко исследовал механизмы власти, которые позволяют государству контролировать не только физические действия человека, но и его поведение, мышление и восприятие окружающего мира.</p><p class="rv">В Панеме это проявляется через:</p><ol><li class="d3"><b>01</b>постоянное наблюдение</li><li class="d3"><b>02</b>присутствие миротворцев</li><li class="d3"><b>03</b>публичные наказания</li><li class="d3"><b>04</b>контроль информации</li><li class="d3"><b>05</b>формирование страха перед неповиновением</li></ol></div><div class="scene say pass"><div class="pin"><div class="fly"><span>Главная мысль</span><p class="q"><span class="w">Самая</span> <span class="w">эффективная</span> <span class="w">власть</span> <span class="w">не</span> <span class="w">всегда</span> <span class="w">нуждается</span> <span class="w">в</span> <span class="w">постоянном</span> <span class="w">насилии.</span> <span class="w">Достаточно</span> <span class="w">создать</span> <span class="w">общество,</span> <span class="w">в</span> <span class="w">котором</span> <span class="w">люди</span> <span class="w">начинают</span> <span class="w">контролировать</span> <span class="w">себя</span> <span class="w">самостоятельно.</span></p></div></div></div><div class="act eye"><div class="pin">
+<div id="verdict" role="dialog" aria-modal="true" hidden><div><b></b><span></span><em></em><small class="doom"><span>Счастливых вам</span> <span>голодных игр</span></small><button type="button">Закрыть</button></div></div><section id="c1"><div class="scene hero"><div class="pin"><img fetchpriority="low" decoding="async" src="img/7ab70656ed.webp" alt="" style="--p:50% 62%;--m:50% 62%;--h:140vw"><div class="veil"></div><div class="ttl"><span>01 / 08</span><h2>Панем</h2><h3>философия тоталитаризма</h3></div></div></div><div class="flow "><p class="rv lead">Панем представляет собой общество с жёсткой иерархией, в котором власть сосредоточена в руках Капитолия. Государство контролирует экономику, информацию, передвижение людей и даже их право на жизнь.</p><p class="rv">Такое устройство можно рассмотреть через философию <b>Мишеля Фуко</b> и его работу «Надзирать и наказывать».</p><p class="rv">Фуко исследовал механизмы власти, которые позволяют государству контролировать не только физические действия человека, но и его поведение, мышление и восприятие окружающего мира.</p><p class="rv">В Панеме это проявляется через:</p><ol><li class="d3"><b>01</b>постоянное наблюдение</li><li class="d3"><b>02</b>присутствие миротворцев</li><li class="d3"><b>03</b>публичные наказания</li><li class="d3"><b>04</b>контроль информации</li><li class="d3"><b>05</b>формирование страха перед неповиновением</li></ol></div><div class="scene say pass"><div class="pin"><div class="fly"><span>Главная мысль</span><p class="q"><span class="w">Самая</span> <span class="w">эффективная</span> <span class="w">власть</span> <span class="w">не</span> <span class="w">всегда</span> <span class="w">нуждается</span> <span class="w">в</span> <span class="w">постоянном</span> <span class="w">насилии.</span> <span class="w">Достаточно</span> <span class="w">создать</span> <span class="w">общество,</span> <span class="w">в</span> <span class="w">котором</span> <span class="w">люди</span> <span class="w">начинают</span> <span class="w">контролировать</span> <span class="w">себя</span> <span class="w">самостоятельно.</span></p></div></div></div><div class="act eye"><div class="pin">
 <svg class="ring" viewBox="-200 -200 400 400" aria-hidden="true"></svg><i class="lamp"></i>
 <svg class="iris" viewBox="-100 -60 200 120" aria-hidden="true"><defs><clipPath id="lids"><path d="M-92 0Q0-76 92 0Q0 76-92 0Z"/></clipPath><radialGradient id="ir"><stop offset="0" stop-color="#ffd9a0"/><stop offset=".55" stop-color="#d9761f"/><stop offset="1" stop-color="#43200b"/></radialGradient></defs>
 <g class="lid"><path d="M-92 0Q0-76 92 0Q0 76-92 0Z" fill="#140d08"/><g clip-path="url(#lids)"><g class="pupil"><circle r="33" fill="url(#ir)"/><circle r="14" fill="#050403"/><circle cx="-8" cy="-9" r="4.5" fill="#fff6e6"/></g></g><path d="M-92 0Q0-76 92 0Q0 76-92 0Z" fill="none" stroke="#ffc27a" stroke-width="2.2"/></g></svg>
@@ -1249,10 +1284,8 @@ const absTop=e=>{let t=0;for(;e;e=e.offsetParent)t+=e.offsetTop;return t};
 function depth(y,H){if(calm)return;for(const d of D){const top=absTop(d.el)-y;if(top>H*1.2||top+d.el.offsetHeight<-H*.2)continue;
 const q=soft(clamp((H*1.02-top)/(H*.7))),m=1-q;d.el.style.opacity=clamp(q*2.4);
 d.el.style.transform=q>.999?'none':'perspective(800px) translate3d('+d.side*m*80+'px,'+m*40+'px,'+(-m*520)+'px) rotateX('+m*58+'deg) rotateY('+(-d.side*m*38)+'deg)'}}
-// photo depth: the figure comes forward, the background drops back and darkens
 const photo=(s,d,base,op)=>{if(!s.fg){s.img.style.transform='scale('+base+')';s.img.style.opacity=op;return}
 s.img.style.transform='scale('+Math.max(1.01,base-d*.06)+')';s.fg.style.transform='translate3d(0,'+(-d*2.5)+'%,0) scale('+(base+d*.14)+')';s.dim.style.opacity=d*.55;s.box.style.opacity=op;s.img.style.opacity=1};
-// cards flip through the centre of the screen one by one
 function deck(s,p,enter){const n=s.deck.length,u=clamp((p-.04)/.9)*(n-1),j=Math.min(n-2,Math.floor(u)),t=-(1-soft(clamp((enter-.3)/.7)))+j+soft(clamp((u-j-.28)/.44));
 s.deck.forEach((c,i)=>{const d=t-i,a=Math.min(1,Math.abs(d)),out=d>0;c.style.opacity=a>=.999?0:clamp((1-a)*(out?1.5:2.2));c.style.zIndex=10-Math.round(Math.abs(d)*5);
 c.style.transform=a<.001?'none':'translate3d('+(out?-a*82:a*30)+'vw,'+(out?-a*6:a*8)+'vh,'+(out?a*160:-a*520)+'px) rotateY('+(out?-a*62:a*88)+'deg) rotateZ('+(out?-a*7:0)+'deg)'})}
@@ -1295,7 +1328,7 @@ c.globalAlpha=1;requestAnimationFrame(tick)})();})();
 q=s=>document.querySelector(s),clamp=v=>Math.max(0,Math.min(1,v));
 const eye=q('.eye'),tv=q('.tv'),c3=q('#c3');
 
-/* panopticon: ring of cells, a lamp that follows the finger, a watching eye */
+
 const NS='http://www.w3.org/2000/svg',ring=eye.querySelector('.ring');
 const add=(tag,a,to=ring)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);to.appendChild(e);return e};
 [[196,36],[150,28],[106,20]].forEach(([R,n],j)=>{add('circle',{cx:0,cy:0,r:R,fill:'none',stroke:'#7a5636','stroke-width':.8});
@@ -1316,17 +1349,16 @@ const dx=lx-w/2,dy=ly-h*.4,k=Math.min(1,Math.hypot(dx,dy)/(w*.35))/(Math.hypot(d
 pupil.setAttribute('transform','translate('+dx*k*26+' '+dy*k*11+')');
 txt.style.opacity=clamp((-r.top/H)*2.2+(open-.6))};
 
-/* broadcast: viewer counter */
+
 const num=tv.querySelector('u');let views=12480331,tick=0;
 const count=t=>{if(t-tick<420)return;tick=t;views+=900+Math.floor(Math.random()*7200);num.textContent=views.toLocaleString('ru-RU')};
 num.textContent=views.toLocaleString('ru-RU');
 
-/* petals for Rue */
+
 const cv=q('#petals'),c=cv.getContext('2d');let W=0,H=0,alpha=0,P=[];
 const sprite=document.createElement('canvas');sprite.width=sprite.height=64;{const g=sprite.getContext('2d');
 const f=g.createLinearGradient(0,6,0,60);f.addColorStop(0,'#fffdf7');f.addColorStop(1,'#e9dcc4');g.fillStyle=f;g.beginPath();
 g.moveTo(32,61);g.bezierCurveTo(4,44,6,10,26,4);g.quadraticCurveTo(32,13,38,4);g.bezierCurveTo(58,10,60,44,32,61);g.fill()}
-// every few petals a whole small blossom
 const bloom=document.createElement('canvas');bloom.width=bloom.height=96;{const g=bloom.getContext('2d');g.translate(48,48);
 for(let i=0;i<5;i++){g.rotate(Math.PI*2/5);g.drawImage(sprite,-23,-46,46,46)}g.fillStyle='#e8b23c';g.beginPath();g.arc(0,0,9,0,7);g.fill()}
 const fit=()=>{W=innerWidth;H=innerHeight;const k=Math.min(devicePixelRatio||1,1.5);cv.width=W*k;cv.height=H*k;c.setTransform(k,0,0,k,0,0);
@@ -1337,7 +1369,7 @@ const petals=(on,dt)=>{alpha+=((on?1:0)-alpha)*.03*dt;if(alpha<.01){if(drawn){c.
 for(const p of P){const z=p.f?p.s*1.7:p.s;p.y+=p.v*dt*(H/760);p.a+=p.r*dt;p.b+=p.r*1.7*dt;p.x+=Math.sin(p.a)*.7*dt;if(p.y>H+40){p.y=-40;p.x=Math.random()*W}
 c.save();c.globalAlpha=alpha*.75;c.translate(p.x,p.y);c.rotate(Math.sin(p.a*.8)*1.3);c.scale(.25+.75*Math.abs(Math.cos(p.b)),1);c.drawImage(p.f?bloom:sprite,-z/2,-z/2,z,z);c.restore()}};
 
-/* QR fades away as the cover scrolls off */
+
 const qr=q('.qr');
 
 let last=0;const at=(el,y)=>{const r=el.getBoundingClientRect();return r.top<=y&&r.bottom>y};
@@ -1350,7 +1382,7 @@ root.classList.toggle('nofire',rue||at(eye,mid));
 qr.style.opacity=clamp(1-scrollY/(innerHeight*.5))}
 requestAnimationFrame(loop)})(0);
 
-/* reaping: shared draw, a girl and a boy for every 24 people */
+
 const API='https://script.google.com/macros/s/AKfycby5hcpzCAWBCkf5MiGFJJpuxiP48xCoXxANW1z6J7sfLbG8BrKGHJgtAig8irIdRDK3lA/exec',reap=q('.reap'),solo=reap.querySelector('.solo'),group=reap.querySelector('.group'),host=reap.querySelector('.host'),verdict=q('#verdict');
 const draw=solo.querySelector('button'),slip=solo.querySelector('.slip');
 draw.addEventListener('click',()=>{const me=Math.random()<1/6;draw.disabled=true;slip.classList.toggle('me',me);
@@ -1371,6 +1403,26 @@ const need=Math.min(l.length,pairs*2),f=mix(l.filter(x=>x[2]==='f')),m=mix(l.fil
 for(let i=0;i<pairs;i++){if(f.length)c.push(f.shift());if(m.length)c.push(m.shift())}
 const rest=mix(f.concat(m));while(c.length<need&&rest.length)c.push(rest.shift());return c};
 solo.hidden=true;
+
+const spin=(list,win)=>new Promise(done=>{
+const box=document.createElement('div');box.id='spin';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');
+const el=(tag,cls,into,text)=>{const e=document.createElement(tag);e.className=cls;if(text)e.textContent=text;into.appendChild(e);return e};
+const stage=el('div','stage',box),head=el('em','head',stage,'Идёт выбор'),role=el('span','role',stage),reel=el('b','reel',stage),bar=el('i','bar',stage),got=el('div','got',stage);
+document.body.appendChild(box);
+document.querySelectorAll('#spin').forEach(e=>e!==box&&e.remove());
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),slow=win.length<7,rounds=slow?win:[null],taken=[];
+const one=async(w,i)=>{let pool=list.filter(x=>(!w||x[2]===w.sex)&&(!taken.includes(x[1])||(w&&x[1]===w.name))).map(x=>x[1]);
+if(pool.length<2)pool=list.map(x=>x[1]);
+const time=i?2300:3800,start=Date.now();let k=Math.floor(Math.random()*pool.length);
+role.textContent=w?(w.sex==='f'?'Девушка':'Парень'):'Трибуты';box.classList.remove('hit');
+bar.style.transition='none';bar.style.transform='scaleX(0)';void bar.offsetWidth;bar.style.transition='transform '+time+'ms linear';bar.style.transform='scaleX(1)';
+for(let t=0;t<time;t=Date.now()-start){reel.textContent=pool[k++%pool.length];reel.classList.remove('tick');void reel.offsetWidth;reel.classList.add('tick');await wait(55+330*Math.pow(t/time,3))}
+if(!w)return;reel.textContent=w.name;taken.push(w.name);box.classList.add('hit');await wait(1500);el('span','',got,w.name)};
+(async()=>{for(let i=0;i<rounds.length;i++)await one(rounds[i],i);
+stage.textContent='';box.classList.remove('hit');box.classList.add('end');
+el('em','head',stage,win.length>1?'Трибуты':'Трибут');const all=el('div','all',stage);all.dataset.size=win.length>8?'l':win.length>2?'m':'s';win.forEach(w=>el('b','',all,w.name));
+const doom=el('p','doom',stage);el('span','',doom,'Счастливых вам');el('span','',doom,'голодных игр');
+const close=el('button','',stage,'Дальше');close.type='button';close.addEventListener('click',()=>box.remove());close.focus();done()})()});
 if(key){host.hidden=false;
 const count=host.querySelector('.count'),names=host.querySelector('.names'),go=host.querySelector('.draw'),reset=host.querySelector('.reset');
 let busy=false,ver=0,shown='',list=[],pending=null,note='',pick=0,last=null;
@@ -1378,14 +1430,14 @@ const opts=[...host.querySelectorAll('.pairs button')],pairsFor=n=>pick||Math.ma
 const label=()=>{const d=last,n=d?d.f+d.m:0;opts.forEach(b=>b.setAttribute('aria-pressed',+b.value===pairsFor(n)));
 if(d)count.textContent='В шаре: '+n+' (девушек '+d.f+', парней '+d.m+')'+(n&&!d.win?'. Выпадет: '+Math.min(n,2*pairsFor(n)):'')};
 opts.forEach(b=>b.addEventListener('click',()=>{pick=+b.value;label()}));label();
-const reveal=(id,w)=>{if(id===shown)return;shown=id;names.textContent='';names.dataset.size=w.length>8?'l':w.length>2?'m':'s';
+const reveal=(id,w,now)=>{if(id===shown)return;shown=id;names.textContent='';names.dataset.size=w.length>8?'l':w.length>2?'m':'s';
 const step=Math.min(1.6,6/Math.max(1,w.length-1));
-w.forEach((x,i)=>{const b=document.createElement('b');b.textContent=x.name;b.style.animationDelay=(.4+i*step)+'s';names.appendChild(b)})};
+w.forEach((x,i)=>{const b=document.createElement('b');b.textContent=x.name;b.style.animationDelay=now?'0s':(.4+i*step)+'s';names.appendChild(b)})};
 const show=d=>{if(d.error==='key'){say(host,'Ключ ведущего не подошёл.');return}
 if(d.list)list=d.list;const n=d.f+d.m;last=d;label();
 reveal(d.win?d.round+':'+d.n:'',d.win||[]);go.textContent=d.win?'Тянуть заново':'Начать Жатву';
 if(n)note='';say(host,note)};
-/* the winners are chosen on this screen, so a name always appears even with a bad connection; phones get the same names */
+
 const send=async()=>{const my=ver,ids=pending,d=await call({a:'draw',key,ids},12000);if(my!==ver)return;pending=null;if(d.win)shown=d.round+':'+d.n;show(d)};
 const act=async a=>{const my=++ver;busy=true;go.disabled=reset.disabled=true;let ok=true,d;
 if(a==='draw')say(host,'Тянем…');
@@ -1394,7 +1446,8 @@ if(a!=='draw'){if(ok){pending=null;note='';show(d)}else say(host,'Нет свя�
 else if(ok&&d.error==='key')show(d);
 else{if(ok&&d.list)list=d.list;
 if(!list.length){note=ok?'В шаре пока пусто.':'';if(ok)show(d);else say(host,'Нет связи. Попробуй ещё раз.')}
-else{const c=choose(list.slice(),pairsFor(list.length));pending=c.map(x=>x[0]);reveal('now:'+my,c.map(x=>({name:x[1]})));go.textContent='Тянуть заново';say(host,'');
+else{const c=choose(list.slice(),pairsFor(list.length)),w=c.map(x=>({name:x[1],sex:x[2]}));say(host,'');shown='';names.textContent='';await spin(list,w);
+pending=c.map(x=>x[0]);reveal('now:'+my,w,true);go.textContent='Тянуть заново';
 try{await send()}catch(e){say(host,'Победители выбраны. Телефоны получат результат, когда вернётся связь.')}}}
 busy=false;go.disabled=reset.disabled=false};
 go.addEventListener('click',()=>act('draw'));
@@ -1409,7 +1462,9 @@ sex.forEach(b=>b.addEventListener('click',()=>{s=b.value;sex.forEach(x=>x.setAtt
 const tell=d=>{const me=d.you,v=verdict;v.classList.toggle('me',me);
 v.querySelector('b').textContent=me?'Это ты':'Не ты. В\u00a0этот раз';
 v.querySelector('span').textContent=me?'Жатва выбрала тебя. Подойди к ведущему за наградой.':'Заметь облегчение: выбрали другого. На этом чувстве и держится система.';
-v.querySelector('em').textContent='Трибуты: '+pair(d.win);v.hidden=false;if(me&&navigator.vibrate)navigator.vibrate([90,60,180,60,260])};
+v.querySelector('em').textContent='Трибуты: '+pair(d.win);v.hidden=false;v.classList.add('wait');clearTimeout(drum);
+drum=setTimeout(()=>{v.classList.remove('wait');if(me&&navigator.vibrate)navigator.vibrate([90,60,180,60,260])},2600)};
+let drum=0;
 verdict.querySelector('button').addEventListener('click',()=>{verdict.hidden=true});
 const take=d=>{if(d.round!==round){round=null;mem(localStorage,'round','');form.hidden=false;verdict.hidden=true;say(group,'Список очистили. Запишись ещё раз.');return false}
 if(d.win){const k=d.round+':'+d.n;if(k!==seen){seen=k;mem(localStorage,'seen',k);tell(d)}say(group,(d.you?'Это ты. ':'')+'Трибуты: '+pair(d.win))}
@@ -1430,12 +1485,12 @@ send.disabled=false});
 if(round){form.hidden=true;say(group,'Проверяю список…');call({a:'state',id}).then(d=>{if(take(d))wait()}).catch(()=>wait())}
 }}
 
-/* whose side */
+
 const side=q('.side'),said={g:'Это быстрее. Но чем тогда мы отличаемся от Капитолия?',p:'Это человечнее. Но можно ли остаться чистым, пока другие гибнут?'};
 side.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{side.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
 const o=side.querySelector('output');o.textContent=said[b.value];o.classList.add('on')}));
 
-/* three fingers: hold, and the districts light up */
+
 const sal=q('.salute'),hold=sal.querySelector('.hold'),crowd=sal.querySelector('.crowd');
 for(let i=0;i<70;i++){const d=document.createElement('i'),a=i*2.39996,r=Math.sqrt((i+8)/78);d.style.cssText='left:'+(50+Math.cos(a)*r*49)+'%;top:'+(50+Math.sin(a)*r*48)+'%;--o:'+(.35+Math.random()*.6)+';transition-delay:'+(r*1.6)+'s';crowd.appendChild(d)}
 let p=0,down=false,run=0,then=0;
@@ -1448,12 +1503,12 @@ hold.addEventListener('pointerdown',press);['pointerup','pointercancel','lostpoi
 hold.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();press(e)}});
 hold.addEventListener('contextmenu',e=>e.preventDefault());
 
-/* question to the room */
+
 const out=q('.vote output'),btns=[...document.querySelectorAll('.vote button')],
 reply={y:'Тогда Капитолию есть для кого снимать.',n:'А достаточно ли просто выключить экран, чтобы Игры закончились?'};
 btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',x===b));out.textContent=reply[b.value];out.classList.add('on')}));
 
-/* shared count: a phone sees it after answering, the presenter sees it at once */
+
 const hub='https://script.google.com/macros/s/AKfycby5hcpzCAWBCkf5MiGFJJpuxiP48xCoXxANW1z6J7sfLbG8BrKGHJgtAig8irIdRDK3lA/exec';
 if(hub){
 const mem=(s,k,v)=>{try{if(v===undefined)return window[s].getItem(k);window[s].setItem(k,v)}catch(e){return null}};
