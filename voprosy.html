@@ -293,6 +293,22 @@ html.nofire #fire{opacity:0}
 
 .reap .group+.solo{margin-top:34px}
 .reap .group+.solo p.sub{margin-top:0}
+.reap .host .link{display:block;width:max-content;max-width:92vw;white-space:normal;margin:14px auto 0;padding:.4em;border:0;background:none;color:inherit;opacity:.65;font:500 .85em Manrope,sans-serif;text-decoration:underline;cursor:pointer}
+.reap .manual{margin-top:14px}
+.reap .manual p{margin:10px 0 0;min-height:1.4em}
+
+.meme{width:min(82vw,20em);margin:22px auto 0;padding:8px 8px 12px;border:1px solid rgba(255,180,97,.35);border-radius:18px;background:#15110d;text-align:center}
+.meme[hidden]{display:none}
+.ask .meme img,#verdict .meme img{display:block;position:static;width:100%;height:auto;max-height:26vh;margin:0 auto;object-fit:contain;border-radius:12px;opacity:1;transform:none}
+.meme figcaption{margin-top:8px;font:700 1em/1.3 Manrope,sans-serif;color:#fff1dc;text-wrap:balance}
+.meme.pop{animation:pop .45s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pop{from{transform:scale(.7) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
+#verdict{overflow:auto}
+#verdict>div{margin:auto}
+#verdict .meme{margin:0 auto 20px}
+#verdict .meme img{max-height:22vh}
+#verdict.wait .meme{display:none}
+@media (prefers-reduced-motion:reduce){.meme.pop{animation:none}}
 
 .tally{width:min(78vw,22em);margin:26px auto 0;font-variant-numeric:tabular-nums}
 .tally[hidden]{display:none}
@@ -916,16 +932,28 @@ qr.style.opacity=clamp(1-scrollY/(innerHeight*.5))}
 requestAnimationFrame(loop)})(0);
 
 
+let boss1=false;try{boss1=!!sessionStorage.getItem('h')}catch(e){}
+const jolly=!boss1&&!/^#h=/.test(location.hash)&&matchMedia('(pointer:coarse),(max-width:700px)').matches;
+const any=l=>{let last;return()=>{let x;do x=l[Math.floor(Math.random()*l.length)];while(l.length>1&&x===last);return last=x}};
+const memes={g:any([['0f56354140','Лук заряжен. Переговоры окончены'],['7754300c10','Штаб одобряет. Это настораживает'],['259111df33','А Пит молча ушёл печь']]),
+p:any([['259111df33','Команда Пита: хлеб, доброта и никаких взрывов'],['66e74b1571','Побеждаем обаянием'],['7ab70656ed','Народ за мир. И за булочки']]),
+s:any([['58b4268a19','Три пальца подняты. Революция загружается…'],['7ab70656ed','Ты не один: дистрикт подтянулся'],['0f56354140','Сойка одобряет']]),
+y:any([['66e74b1571','Капитолий благодарит за просмотр. Попкорн не входит'],['7ab70656ed','Всей толпой к экрану. Только на минуточку'],['259111df33','Одним глазком. С булочкой']]),
+n:any([['7754300c10','Телевизор выключен. Президент Сноу уже выехал'],['0f56354140','Лучше в лес, чем в этот эфир'],['4dbb0e7ac9','Красиво проходим мимо экрана']])};
+const card=(root,key)=>{if(!jolly)return;const [pic,text]=memes[key]();const o=root.querySelector('output');let f=o.parentNode.querySelector(':scope>.meme');
+if(!f){f=document.createElement('figure');f.className='meme';f.innerHTML='<img alt=""><figcaption></figcaption>';o.after(f)}
+const img=f.querySelector('img');img.hidden=false;img.onerror=()=>{img.hidden=true};img.src='img/'+pic+'.webp';f.querySelector('figcaption').textContent=text;f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop')};
 const side=q('.side'),said={g:'Это быстрее. Но чем тогда мы отличаемся от Капитолия?',p:'Это человечнее. Но можно ли остаться чистым, пока другие гибнут?'};
 side.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{side.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-const o=side.querySelector('output');o.textContent=said[b.value];o.classList.add('on')}));
+const o=side.querySelector('output');o.textContent=said[b.value];o.classList.add('on');
+card(side,b.value)}));
 
 
 const sal=q('.salute'),hold=sal.querySelector('.hold'),crowd=sal.querySelector('.crowd');
 for(let i=0;i<70;i++){const d=document.createElement('i'),a=i*2.39996,r=Math.sqrt((i+8)/78);d.style.cssText='left:'+(50+Math.cos(a)*r*49)+'%;top:'+(50+Math.sin(a)*r*48)+'%;--o:'+(.35+Math.random()*.6)+';transition-delay:'+(r*1.6)+'s';crowd.appendChild(d)}
 let p=0,down=false,run=0,then=0;
 const step=t=>{const d=Math.min(60,t-then);then=t;p=clamp(p+(down?d/1500:-d/500));hold.style.setProperty('--p',p);
-if(p>=1){sal.classList.add('lit');const o=sal.querySelector('output');o.textContent='Один жест ничего не меняет. Пока его не повторят остальные.';o.classList.add('on');run=0;return}
+if(p>=1){sal.classList.add('lit');const o=sal.querySelector('output');o.textContent='Один жест ничего не меняет. Пока его не повторят остальные.';o.classList.add('on');card(sal,'s');run=0;return}
 run=(down||p>0)?requestAnimationFrame(step):0};
 const press=e=>{if(sal.classList.contains('lit'))return;down=true;if(e.pointerId!==undefined)hold.setPointerCapture(e.pointerId);if(!run){then=performance.now();run=requestAnimationFrame(step)}};
 const free=()=>{down=false};
@@ -936,7 +964,8 @@ hold.addEventListener('contextmenu',e=>e.preventDefault());
 
 const out=q('.vote output'),btns=[...document.querySelectorAll('.vote button')],
 reply={y:'Тогда Капитолию есть для кого снимать.',n:'А достаточно ли просто выключить экран, чтобы Игры закончились?'};
-btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',x===b));out.textContent=reply[b.value];out.classList.add('on')}));
+btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',x===b));out.textContent=reply[b.value];out.classList.add('on');
+card(q('.vote'),b.value)}));
 
 
 const hub='https://script.google.com/macros/s/AKfycby5hcpzCAWBCkf5MiGFJJpuxiP48xCoXxANW1z6J7sfLbG8BrKGHJgtAig8irIdRDK3lA/exec';

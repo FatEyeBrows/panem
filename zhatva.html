@@ -163,6 +163,22 @@ html.nofire #fire{opacity:0}
 
 .reap .group+.solo{margin-top:34px}
 .reap .group+.solo p.sub{margin-top:0}
+.reap .host .link{display:block;width:max-content;max-width:92vw;white-space:normal;margin:14px auto 0;padding:.4em;border:0;background:none;color:inherit;opacity:.65;font:500 .85em Manrope,sans-serif;text-decoration:underline;cursor:pointer}
+.reap .manual{margin-top:14px}
+.reap .manual p{margin:10px 0 0;min-height:1.4em}
+
+.meme{width:min(82vw,20em);margin:22px auto 0;padding:8px 8px 12px;border:1px solid rgba(255,180,97,.35);border-radius:18px;background:#15110d;text-align:center}
+.meme[hidden]{display:none}
+.ask .meme img,#verdict .meme img{display:block;position:static;width:100%;height:auto;max-height:26vh;margin:0 auto;object-fit:contain;border-radius:12px;opacity:1;transform:none}
+.meme figcaption{margin-top:8px;font:700 1em/1.3 Manrope,sans-serif;color:#fff1dc;text-wrap:balance}
+.meme.pop{animation:pop .45s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pop{from{transform:scale(.7) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
+#verdict{overflow:auto}
+#verdict>div{margin:auto}
+#verdict .meme{margin:0 auto 20px}
+#verdict .meme img{max-height:22vh}
+#verdict.wait .meme{display:none}
+@media (prefers-reduced-motion:reduce){.meme.pop{animation:none}}
 
 .tally{width:min(78vw,22em);margin:26px auto 0;font-variant-numeric:tabular-nums}
 .tally[hidden]{display:none}
@@ -690,7 +706,20 @@ html.nofire #fire{opacity:0}
 <script>
 (()=>{const q=s=>document.querySelector(s);
 
-const API='https://script.google.com/macros/s/AKfycby5hcpzCAWBCkf5MiGFJJpuxiP48xCoXxANW1z6J7sfLbG8BrKGHJgtAig8irIdRDK3lA/exec',reap=q('.reap'),solo=reap.querySelector('.solo'),group=reap.querySelector('.group'),host=reap.querySelector('.host'),verdict=q('#verdict');
+const API='https://script.google.com/macros/s/AKfycby5hcpzCAWBCkf5MiGFJJpuxiP48xCoXxANW1z6J7sfLbG8BrKGHJgtAig8irIdRDK3lA/exec';
+
+let boss0=false;try{boss0=!!sessionStorage.getItem('h')}catch(e){}
+const fun=!boss0&&!/^#h=/.test(location.hash)&&matchMedia('(pointer:coarse),(max-width:700px)').matches;
+const meme=(box,pic,text)=>{let f=box.querySelector(':scope>.meme');if(!f){f=document.createElement('figure');f.className='meme';f.innerHTML='<img alt=""><figcaption></figcaption>';box.appendChild(f)}
+const img=f.querySelector('img');img.hidden=false;img.onerror=()=>{img.hidden=true};img.src='img/'+pic+'.webp';f.querySelector('figcaption').textContent=text;f.hidden=false;f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop')};
+const pics={caesar:'66e74b1571',coin:'7754300c10',walk:'0f56354140',peeta:'259111df33',spin:'4dbb0e7ac9',wings:'58b4268a19',crowd:'7ab70656ed'};
+
+const pool=l=>{let bag=[],last;return()=>{if(!bag.length){bag=l.slice();for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=bag[i];bag[i]=bag[j];bag[j]=t}if(bag.length>1&&bag[bag.length-1]===last)bag.unshift(bag.pop())}return last=bag.pop()}};
+const joke=pool([['peeta','Пит уже печёт хлеб тебе на удачу'],['peeta','Я тут вообще за булочками'],['coin','Когда делаешь вид, что совсем не волнуешься'],['coin','Лицо, когда спрашивают: «Кто хочет отвечать?»'],['caesar','«Расскажите, что вы чувствуете?» Ничего. Дайте уйти'],['caesar','Когда тебя спросили, а ты прослушал вопрос'],['crowd','Все такие: только не я'],['walk','Выхожу отвечать, если вдруг выпаду'],['walk','Иду на экзамен как на Игры'],['spin','Пытаюсь стать невидимкой. Получается так себе'],['spin','Репетирую обморок на случай, если выпадет'],['caesar','Это не волнение. Это перевоплощение'],['wings','Образ готов. Жду свой выход']]);
+const won=pool([['caesar','Когда зашли на пару просто посидеть'],['wings','Звезда этой пары найдена'],['walk','Ну всё. Где мой лук?'],['peeta','Мам, меня показывают! Правда, у доски'],['coin','Спокойно. Это всего лишь твой звёздный час'],['wings','Кастинг пройден. Главная роль твоя']]);
+const safe=pool([['spin','Танец «пронесло»'],['coin','Переживания? Не было такого'],['peeta','Можно спокойно доедать булочку'],['wings','Свобода! Расправляем крылья'],['crowd','Хлопаем тем, кому выпало. Громче!'],['crowd','Сегодня я в массовке. И это прекрасно']]);
+let joked=0;
+const reap=q('.reap'),solo=reap.querySelector('.solo'),group=reap.querySelector('.group'),host=reap.querySelector('.host'),verdict=q('#verdict');
 const draw=solo.querySelector('button'),slip=solo.querySelector('.slip');
 draw.addEventListener('click',()=>{const me=Math.random()<1/6;draw.disabled=true;slip.classList.toggle('me',me);
 slip.querySelector('b').textContent=me?'Это ты':'Не ты. В\u00a0этот раз';
@@ -758,6 +787,17 @@ pending=c.map(x=>x[0]);reveal('now:'+my,w,true);go.textContent='Тянуть з�
 try{await send()}catch(e){say(host,'Победители выбраны. Телефоны получат результат, когда вернётся связь.')}}}
 busy=false;go.disabled=reset.disabled=false};
 go.addEventListener('click',()=>act('draw'));
+
+{const open=document.createElement('button'),f=document.createElement('form');open.type='button';open.className='link';open.textContent='Записать того, кто без телефона';
+f.className='manual';f.hidden=true;f.innerHTML='<input maxlength="24" placeholder="Имя" autocomplete="off" aria-label="Имя"><div class="btns"><button class="wide" value="f">Девушка</button><button class="wide" value="m">Парень</button></div><p></p>';
+host.querySelector('output').before(open,f);const name=f.querySelector('input'),msg=f.querySelector('p'),bs=[...f.querySelectorAll('button')];
+open.addEventListener('click',()=>{f.hidden=!f.hidden;msg.textContent='';if(!f.hidden)name.focus()});
+f.addEventListener('submit',async e=>{e.preventDefault();const n=name.value.trim(),b=e.submitter;if(!n){msg.textContent='Сначала напиши имя.';return}if(!b||busy)return;
+const id=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>(x%36).toString(36)).join('');busy=true;++ver;bs.forEach(x=>x.disabled=true);msg.textContent='Кладём имя в шар…';
+try{const d=await call({a:'join',key,id,name:n,sex:b.value});
+if(d.error==='late')msg.textContent='Жатва уже прошла.';else if(d.error)msg.textContent='Не получилось записать.';else{show(d);name.value='';msg.textContent='В шаре: '+n;name.focus()}}
+catch(x){msg.textContent='Нет связи. Попробуй ещё раз.'}
+busy=false;bs.forEach(x=>x.disabled=false)})}
 reset.addEventListener('click',()=>{if(confirm('Стереть всех участников и начать заново?'))act('reset')});
 const poll=async()=>{if(!busy&&!document.hidden){const my=ver;
 try{if(pending)await send();else{const d=await call({a:'host',key});if(my===ver&&!busy)show(d)}}catch(e){}}setTimeout(poll,2500)};poll()}
@@ -772,10 +812,15 @@ v.querySelector('span').textContent=me?'Жатва выбрала тебя. По
 v.querySelector('em').textContent='Трибуты: '+pair(d.win);v.hidden=false;v.classList.add('wait');clearTimeout(drum);
 drum=setTimeout(()=>{v.classList.remove('wait');if(me&&navigator.vibrate)navigator.vibrate([90,60,180,60,260])},2600)};
 let drum=0;
+const tellFun=d=>{if(!fun)return;const box=verdict.firstElementChild,old=box.querySelector(':scope>.meme');if(old)old.remove();
+const m=(d.you?won:safe)();meme(box,pics[m[0]],m[1]);
+box.insertBefore(box.querySelector(':scope>.meme'),box.firstChild)};
+const waiting=()=>{if(!fun)return;if(Date.now()-joked>7000){const m=joke();joked=Date.now();meme(group,pics[m[0]],m[1])}};
+const quiet=()=>{const f=group.querySelector(':scope>.meme');if(f)f.hidden=true;joked=0};
 verdict.querySelector('button').addEventListener('click',()=>{verdict.hidden=true});
-const take=d=>{if(d.round!==round){round=null;mem(localStorage,'round','');form.hidden=false;verdict.hidden=true;say(group,'Список очистили. Запишись ещё раз.');return false}
-if(d.win){const k=d.round+':'+d.n;if(k!==seen){seen=k;mem(localStorage,'seen',k);tell(d)}say(group,(d.you?'Это ты. ':'')+'Трибуты: '+pair(d.win))}
-else say(group,'Ты в списке. В шаре уже '+(d.f+d.m)+'. Жди и не закрывай страницу.');return true};
+const take=d=>{if(d.round!==round){quiet();round=null;mem(localStorage,'round','');form.hidden=false;verdict.hidden=true;say(group,'Список очистили. Запишись ещё раз.');return false}
+if(d.win){const k=d.round+':'+d.n;quiet();if(k!==seen){seen=k;mem(localStorage,'seen',k);tell(d);tellFun(d)}say(group,(d.you?'Это ты. ':'')+'Трибуты: '+pair(d.win))}
+else{say(group,'Ты в списке. В шаре уже '+(d.f+d.m)+'. Жди и не закрывай страницу.');waiting()}return true};
 const poll=()=>{clearTimeout(timer);timer=setTimeout(async()=>{if(!round||Date.now()>until)return;
 if(!document.hidden){try{if(!take(await call({a:'state',id})))return}catch(e){}}poll()},(seen&&seen.startsWith(round+':')?9000:3500)+Math.random()*1500)};
 const wait=()=>{form.hidden=true;until=Date.now()+36e5;poll()};

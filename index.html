@@ -293,6 +293,22 @@ html.nofire #fire{opacity:0}
 
 .reap .group+.solo{margin-top:34px}
 .reap .group+.solo p.sub{margin-top:0}
+.reap .host .link{display:block;width:max-content;max-width:92vw;white-space:normal;margin:14px auto 0;padding:.4em;border:0;background:none;color:inherit;opacity:.65;font:500 .85em Manrope,sans-serif;text-decoration:underline;cursor:pointer}
+.reap .manual{margin-top:14px}
+.reap .manual p{margin:10px 0 0;min-height:1.4em}
+
+.meme{width:min(82vw,20em);margin:22px auto 0;padding:8px 8px 12px;border:1px solid rgba(255,180,97,.35);border-radius:18px;background:#15110d;text-align:center}
+.meme[hidden]{display:none}
+.ask .meme img,#verdict .meme img{display:block;position:static;width:100%;height:auto;max-height:26vh;margin:0 auto;object-fit:contain;border-radius:12px;opacity:1;transform:none}
+.meme figcaption{margin-top:8px;font:700 1em/1.3 Manrope,sans-serif;color:#fff1dc;text-wrap:balance}
+.meme.pop{animation:pop .45s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pop{from{transform:scale(.7) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
+#verdict{overflow:auto}
+#verdict>div{margin:auto}
+#verdict .meme{margin:0 auto 20px}
+#verdict .meme img{max-height:22vh}
+#verdict.wait .meme{display:none}
+@media (prefers-reduced-motion:reduce){.meme.pop{animation:none}}
 
 .tally{width:min(78vw,22em);margin:26px auto 0;font-variant-numeric:tabular-nums}
 .tally[hidden]{display:none}
